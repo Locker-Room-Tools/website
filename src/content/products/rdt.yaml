@@ -2,7 +2,8 @@ name: RDT Go
 category: Command line
 description: Build Docker Compose stacks from presets.
 github: https://github.com/Locker-Room-Tools/RDT-GO
-docs: https://locker-room-tools.github.io/RDT-GO/
+website: https://rdt.lockertools.org/
+docs: https://rdt.lockertools.org/docs/
 showcase:
   district: 4
   summary: Pick a preset, generate a Docker Compose stack and preview the configuration in your terminal before starting any services.
