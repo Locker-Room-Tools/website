@@ -1,0 +1,20 @@
+name: Synapse
+category: MCP server
+description: Find definitions and trace callers in local code.
+github: https://github.com/Locker-Room-Tools/synapse
+docs: https://locker-room-tools.github.io/synapse/
+showcase:
+  district: 2
+  summary: Give your coding assistant a map of your codebase. Find a symbol, inspect its definition and trace the calls that lead to it.
+  title: Code search
+  language: python
+  code: |
+    # auth.py
+    def authenticate(token):
+        return sessions.get(token)
+
+    # routes.py
+    def profile(req):
+        return authenticate(req.token)
+  question: Who calls authenticate()?
+  answer: The profile handler in routes.py passes the request token to authenticate.

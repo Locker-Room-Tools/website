@@ -1,0 +1,18 @@
+name: RDT Go
+category: Command line
+description: Build Docker Compose stacks from presets.
+github: https://github.com/Locker-Room-Tools/RDT-GO
+docs: https://locker-room-tools.github.io/RDT-GO/
+showcase:
+  district: 4
+  summary: Pick a preset, generate a Docker Compose stack and preview the configuration in your terminal before starting any services.
+  title: Compose preview
+  language: yaml
+  code: |
+    services:
+      db:
+        image: postgres:17
+      cache:
+        image: redis:7
+  question: What will run locally?
+  answer: This stack starts a PostgreSQL database and a Redis cache.

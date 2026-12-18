@@ -1,0 +1,19 @@
+name: Sifilis
+category: MCP server
+experimental: true
+description: Explore semantic refactoring with coding agents.
+showcase:
+  district: 3
+  summary: An experiment in letting a coding assistant describe a rename and a language engine update the matching references.
+  title: Refactoring concept
+  language: python
+  code: |
+    # Before
+    def get_total(items):
+        return sum(items)
+
+    # After
+    def order_total(items):
+        return sum(items)
+  question: What would change at the call sites?
+  answer: Only references to this function would change. Unrelated functions with the same name would stay intact.

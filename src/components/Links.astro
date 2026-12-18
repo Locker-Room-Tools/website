@@ -1,0 +1,10 @@
+---
+import Arrow from './Arrow.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { product: CollectionEntry<'products'>['data'] }
+const { website, docs, github } = Astro.props.product;
+---
+{website && <a class="action" href={website}>Website <Arrow direction="external" /></a>}
+{docs && <a class="action" href={docs}>Documentation <Arrow direction="external" /></a>}
+{github && <a class="action" href={github}>GitHub <Arrow direction="external" /></a>}

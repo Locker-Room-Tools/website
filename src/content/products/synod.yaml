@@ -1,0 +1,16 @@
+name: Synod
+category: MCP server
+description: Share model preferences across coding assistants.
+github: https://github.com/Locker-Room-Tools/synod
+showcase:
+  district: 1
+  summary: Rank models for each role in a single TOML file. Codex and Claude Code can both read your preferences before delegating a task.
+  title: Model preferences
+  code: |
+    Role       reviewer
+    Model      review-model
+
+    Role       planner
+    Model      planning-model
+  question: Which model comes first for reviews?
+  answer: Both assistants see review-model as your first choice.

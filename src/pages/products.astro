@@ -1,0 +1,58 @@
+---
+import { getProducts } from '../catalog';
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import Links from '../components/Links.astro';
+import Locker from '../components/Locker.astro';
+
+const products = await getProducts();
+const categories = [...new Set(products.map(p => p.category))];
+---
+<Site title="Products" description="Browse the Locker Room Tools catalog and find project documentation, source code and examples.">
+  <div class="directory">
+    <div class="intro">
+      <h1>Products</h1>
+      <div role="group" aria-label="Product categories" class="filters" hidden>
+        <button data-filter="" aria-pressed="true">All <span>{products.length}</span></button>
+        {categories.map(category => (
+          <button data-filter={category} aria-pressed="false">
+            {category} <span>{products.filter(p => p.category === category).length}</span>
+          </button>
+        ))}
+      </div>
+      <Locker />
+    </div>
+    <section class="catalog">
+      <h2 aria-live="polite">All products</h2>
+      {products.map(p => (
+        <article class="row" data-category={p.category} style={p.accent}>
+          <img src={p.icon} alt="" />
+          <div>
+            <h3 class="productname">
+              <a href={p.website ?? (p.showcase ? `/#${p.id}` : p.docs ?? p.github)}>{p.name} <Arrow /></a>
+              {p.experimental && <span class="flag">Experimental</span>}
+            </h3>
+            <p class="desc">{p.description}</p>
+            <div class="actions">
+              <Links product={p} />
+              {p.showcase && !p.website && !p.docs && !p.github && <a class="action" href={`/#${p.id}`}>View example <Arrow /></a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Site>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = filters.querySelectorAll('button');
+  filters.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    document.querySelector('.catalog h2')!.textContent = category || 'All products';
+    buttons.forEach(b => b.ariaPressed = String(b === button));
+    for (const row of document.querySelectorAll<HTMLElement>('.row')) {
+      row.hidden = !!category && row.dataset.category !== category;
+    }
+  }));
+</script>
