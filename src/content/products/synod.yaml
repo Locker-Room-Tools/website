@@ -1,6 +1,8 @@
 name: Synod
 category: MCP server
 description: Share model preferences across coding assistants.
+website: https://locker-room-tools.github.io/synod/
+docs: https://locker-room-tools.github.io/synod/docs/
 github: https://github.com/Locker-Room-Tools/synod
 showcase:
   district: 1
