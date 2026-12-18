@@ -12,7 +12,7 @@ export async function getProducts() {
     .map(({ id, data }) => ({
       ...data,
       id,
-      icon: icons[`./icons/${id}-app.svg`] ?? '/favicon.png',
+      icon: icons[`./icons/${id}-app.svg`] ?? `${import.meta.env.BASE_URL}favicon.png`,
       accent: `--spot: var(--lrt-${id}, var(--lrt-synapse))`,
     }))
     .sort(

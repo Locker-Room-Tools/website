@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
+const base = (process.env.SITE_BASE || '').replace(/\/$/, '');
 const pages = new Map(
   ['/', '/products/', '/about/'].map(path => [
     path, readFileSync(`dist${path}index.html`, 'utf8'),
@@ -18,10 +19,22 @@ test('local links, product fragments and assets resolve in the static build', ()
   for (const [page, html] of pages) {
     for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (href.startsWith('https://')) continue;
-      const [path, id] = href.split('#');
+      const [url, id] = href.split('#');
+      if (url) assert.ok(url.startsWith(`${base}/`), `${href} escapes the site base`);
+      const path = url.slice(base.length);
       const target = pages.get(path || page);
       assert.ok(target || existsSync(`dist${path}`), `${page} links to missing ${href}`);
       if (id) assert.ok(target?.includes(`id="${id}"`), `Missing product ${href}`);
     }
+  }
+});
+
+test('the published stylesheet resolves local fonts under the site base', () => {
+  const css = readdirSync('dist/_astro').filter(file => file.endsWith('.css'))
+    .map(file => readFileSync(`dist/_astro/${file}`, 'utf8')).join('\n');
+  for (const font of ['inter', 'unbounded']) {
+    const path = `/fonts/${font}.woff2`;
+    assert.ok(css.includes(`${base}${path}`), `Missing font URL for ${font}`);
+    assert.ok(existsSync(`dist${path}`));
   }
 });

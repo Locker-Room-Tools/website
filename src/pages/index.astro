@@ -11,6 +11,7 @@ if (featured.length !== 4 || new Set(featured.map(p => p.district)).size !== 4) 
 }
 const stars = [[52,141,1],[142,65,2],[197,29,1],[170,121,1],[579,52,1],
                [658,95,2],[742,149,1],[700,42,1],[78,88,1],[616,146,1]];
+const base = import.meta.env.BASE_URL;
 ---
 <Site description="Software for everyday work from Locker Room Tools. Explore local code, share model preferences and build Docker Compose stacks.">
   <div class="hero">
@@ -21,11 +22,11 @@ const stars = [[52,141,1],[142,65,2],[197,29,1],[170,121,1],[579,52,1],
       ))}
     </svg>
     <h1>Software for<br />everyday work.</h1>
-    <a class="cta" href="/products/">Explore products <Arrow /></a>
+    <a class="cta" href={`${base}products/`}>Explore products <Arrow /></a>
   </div>
   <div class="districts" aria-hidden="true">
     {['light', 'dark'].map(theme => (
-      <img class:list={['panorama', theme]} src={`/art/city-${theme}.png`} alt="" width="2816" height="512" />
+      <img class:list={['panorama', theme]} src={`${base}art/city-${theme}.png`} alt="" width="2816" height="512" />
     ))}
     {featured.map(p => (
       <a href={`#${p.id}`} style={p.accent} tabindex="-1" title={p.name}></a>
@@ -48,7 +49,7 @@ const stars = [[52,141,1],[142,65,2],[197,29,1],[170,121,1],[579,52,1],
             <p>{p.summary}</p>
             <div class="actions">
               <Links product={p} />
-              {!p.website && !p.docs && !p.github && <a class="action" href="/about/">About the studio <Arrow /></a>}
+              {!p.website && !p.docs && !p.github && <a class="action" href={`${base}about/`}>About the studio <Arrow /></a>}
             </div>
           </div>
           <div class="featureVisual">
@@ -60,7 +61,7 @@ const stars = [[52,141,1],[142,65,2],[197,29,1],[170,121,1],[579,52,1],
           </div>
         </div>
         <div class="pager">
-          <a href="/products/">All products <Arrow /></a>
+          <a href={`${base}products/`}>All products <Arrow /></a>
           <div class="move">
             <span class="cap">0{p.district} / 04</span>
             <a href={`#${featured.at(index - 1)!.id}`} aria-label="Previous product"><Arrow direction="prev" /></a>

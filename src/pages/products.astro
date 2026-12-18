@@ -7,6 +7,7 @@ import Locker from '../components/Locker.astro';
 
 const products = await getProducts();
 const categories = [...new Set(products.map(p => p.category))];
+const base = import.meta.env.BASE_URL;
 ---
 <Site title="Products" description="Browse the Locker Room Tools catalog and find project documentation, source code and examples.">
   <div class="directory">
@@ -29,13 +30,13 @@ const categories = [...new Set(products.map(p => p.category))];
           <img src={p.icon} alt="" />
           <div>
             <h3 class="productname">
-              <a href={p.website ?? (p.showcase ? `/#${p.id}` : p.docs ?? p.github)}>{p.name} <Arrow /></a>
+              <a href={p.website ?? (p.showcase ? `${base}#${p.id}` : p.docs ?? p.github)}>{p.name} <Arrow /></a>
               {p.experimental && <span class="flag">Experimental</span>}
             </h3>
             <p class="desc">{p.description}</p>
             <div class="actions">
               <Links product={p} />
-              {p.showcase && !p.website && !p.docs && !p.github && <a class="action" href={`/#${p.id}`}>View example <Arrow /></a>}
+              {p.showcase && !p.website && !p.docs && !p.github && <a class="action" href={`${base}#${p.id}`}>View example <Arrow /></a>}
             </div>
           </div>
         </article>
