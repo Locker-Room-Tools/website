@@ -6,7 +6,7 @@ The [MIT license](LICENSE) covers the website code. The following original LRT a
 
 | Location | Artwork |
 | --- | --- |
-| [public/art/](public/art/) | City panoramas, mascots, lockers and illustrations |
+| [public/art/](public/art/) | City panoramas, mascots, lockers, illustrations and the Solo × Echo link preview |
 | [public/favicon.png](public/favicon.png) | LRT avatar |
 | [src/icons/](src/icons/) | LRT wordmark and product icons |
 

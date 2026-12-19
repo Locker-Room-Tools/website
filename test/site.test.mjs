@@ -9,6 +9,25 @@ const pages = new Map(
   ])
 );
 
+test('each page shares the Solo × Echo cover with its own metadata', () => {
+  const site = `https://lockertools.org${base}`;
+  const image = '/art/lrt-solo-echo.png';
+  const png = readFileSync(`dist${image}`);
+  for (const [path, html] of pages) {
+    const meta = Object.fromEntries(html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)
+      .map(([, key, value]) => [key, value]));
+    assert.equal(meta['og:url'], site + path);
+    assert.ok(html.includes(`rel="canonical" href="${site}${path}"`));
+    assert.equal(meta['og:title'], html.match(/<title>([^<]+)<\/title>/)[1]);
+    assert.ok(meta.description && meta['og:image:alt']);
+    assert.equal(meta['og:description'], meta.description);
+    assert.equal(meta['og:image'], site + image);
+    assert.equal(meta['og:image:width'], String(png.readUInt32BE(16)));
+    assert.equal(meta['og:image:height'], String(png.readUInt32BE(20)));
+    assert.equal(meta['twitter:card'], 'summary_large_image');
+  }
+});
+
 test('the directory includes every YAML product', () => {
   const count = readdirSync('src/content/products').filter(file => file.endsWith('.yaml')).length;
   assert.ok(count >= 4);

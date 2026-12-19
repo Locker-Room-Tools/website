@@ -37,7 +37,7 @@ The [schema](src/content.config.ts) validates entries at build time. The city, l
 
 ## Deployment
 
-Pushes to `main` run [the Pages workflow](.github/workflows/pages.yml). It checks types, builds and tests the site, then deploys `dist/` to [GitHub Pages](https://locker-room-tools.github.io/website/). The workflow reads the base path from Pages. Run `SITE_BASE=/website npm test` to reproduce the project path locally. An unset or empty `SITE_BASE` serves the site at the host root.
+Pushes to `main` run [the Pages workflow](.github/workflows/pages.yml). It checks types, builds and tests the site, then deploys `dist/` to [GitHub Pages](https://lockertools.org/). The workflow reads the base path from Pages. Run `SITE_BASE=/website npm test` to reproduce the project path locally. An unset or empty `SITE_BASE` serves the site at the host root.
 
 ## Licensing
 
