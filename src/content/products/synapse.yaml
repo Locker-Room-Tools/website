@@ -2,8 +2,8 @@ name: Synapse
 category: MCP server
 description: Find definitions and trace callers in local code.
 github: https://github.com/Locker-Room-Tools/synapse
-website: https://locker-room-tools.github.io/synapse/
-docs: https://locker-room-tools.github.io/synapse/docs/
+website: https://synapse.lockertools.org/
+docs: https://synapse.lockertools.org/docs/
 showcase:
   district: 2
   summary: Give your coding assistant a map of your codebase. Find a symbol, inspect its definition and trace the calls that lead to it.
