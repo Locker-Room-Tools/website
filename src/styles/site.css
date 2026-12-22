@@ -248,21 +248,11 @@ footer {
   text-align: center;
   position: relative;
   isolation: isolate;
-  padding: clamp(22px, 3.8vw, 56px) 12px clamp(23px, 3.4vw, 50px);
-  background:
-    linear-gradient(
-      180deg,
-      var(--base),
-      light-dark(#f1f6ffdc, #121326d9) 50%,
-      transparent 100%
-    ),
-    linear-gradient(
-      90deg,
-      light-dark(#ff8199, #1c0c35) 20%,
-      light-dark(#499bfc, #060e31) 30% 45%,
-      light-dark(#49d5cb, #051929) 55% 70%,
-      light-dark(#a985ff, #140f30) 80%
-    );
+  min-height: clamp(326px, 46vw, 662px);
+  padding: clamp(24px, 4.7vw, 68px) 12px 16%;
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--base) 22%, light-dark(#edf2fc, #191e31));
 }
 .hero h1 {
   font:
@@ -271,39 +261,22 @@ footer {
   letter-spacing: -0.065em;
   margin: 0 auto;
 }
-.sparkles {
-  display: block;
-  position: absolute;
-  inset: 0;
+.horizon {
   width: 100%;
-  height: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
   z-index: -1;
-}
-.panorama {
-  display: block;
-  width: 100%;
-  image-rendering: pixelated;
-}
-.districts {
-  position: relative;
-  display: flex;
-  aspect-ratio: 11/2;
-}
-.panorama {
-  position: absolute;
-  inset: 0;
-}
-.districts a {
-  width: 25%;
-  z-index: 1;
-}
-.districts a:hover {
-  background: #ffffff10;
-  box-shadow: inset 0 -4px 0 var(--spot);
+  shape-rendering: crispEdges;
+  --far: light-dark(#dde5f4,#242b40);
+  --mid: light-dark(#c2cfe7,#303b58);
+  --near: light-dark(#99aace,#47567b);
+  --front: light-dark(#7086ae,#667ca8);
+  --glint: light-dark(#fff9e6,#ffdc93);
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(25%, 12rem), 1fr));
   border-bottom: 1px solid var(--line);
 }
 .tabs a {
@@ -396,10 +369,6 @@ footer {
   gap: 8px;
   align-items: center;
 }
-.move .cap {
-  margin-right: 7px;
-  letter-spacing: 0.04em;
-}
 .move a {
   width: 40px;
   height: 40px;
@@ -482,7 +451,6 @@ main:has(.directory) {
 }
 .intro {
   padding: var(--in);
-  padding-bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -500,18 +468,6 @@ main:has(.directory) {
 }
 .intro h1 {
   font-size: clamp(38px, 5.1vw, 52px);
-}
-.intro .station {
-  align-self: stretch;
-  margin: auto calc(-1 * var(--in)) 0;
-}
-.intro .station img {
-  aspect-ratio: 2.7;
-  object-fit: cover;
-  object-position: right;
-}
-.intro .secret {
-  width: 27%;
 }
 .catalog {
   padding: 0 clamp(14px, 3.3vw, 34px) 18px;
@@ -673,17 +629,11 @@ main:has(.directory) {
   }
   .intro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     align-items: center;
     gap: 14px;
     padding: 20px var(--in);
     border: 0;
-  }
-  .intro .station {
-    grid-row: 1/3;
-    grid-column: 2;
-    margin: 0;
-    align-self: center;
   }
   .intro h1 {
     font-size: 27px;
@@ -714,6 +664,9 @@ main:has(.directory) {
   }
 }
 @media (max-width: 600px) {
+  .hero { min-height: 374px; padding-block: 55px 25%; }
+  .hero h1 { font-size: clamp(32px, 8.85vw, 44px); }
+  .horizon { width: 156%; left: -28%; }
   .tabs a {
     flex-direction: column;
     font-size: clamp(10.5px, 2.9vw, 13px);
@@ -745,19 +698,12 @@ main:has(.directory) {
     width: 44px;
     height: 44px;
   }
-  .move .cap {
-    margin: 0;
-    font-size: 11px;
-  }
   .snippet .file,
   .snippet .result {
     padding: 12px;
   }
 }
 @media (max-width: 570px) {
-  .sparkles {
-    display: none;
-  }
   .brand svg {
     width: 57px;
   }
@@ -767,17 +713,11 @@ main:has(.directory) {
   .intro h1 {
     font-size: 29px;
   }
-  .hero h1 {
-    font-size: clamp(31px, 8.5vw, 42px);
-  }
   .row .desc {
     font-size: 13px;
   }
   .flag {
     font-size: 10px;
-  }
-  .hero {
-    padding-block: 24px;
   }
   .head {
     height: 54px;
@@ -788,14 +728,6 @@ main:has(.directory) {
   .intro {
     grid-template-columns: 1fr;
     gap: 8px;
-  }
-  .intro .station {
-    grid-column: 1;
-    grid-row: 2;
-    margin: 4px 0;
-    max-width: 330px;
-    justify-self: start;
-    width: 100%;
   }
   .intro .filters {
     justify-content: flex-start;

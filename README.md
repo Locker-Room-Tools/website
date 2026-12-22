@@ -1,6 +1,6 @@
 # Locker Room Tools
 
-The studio website is a static Astro project. The home page pairs the city panorama with four in-use examples. The [directory](src/pages/products.astro) lists the full catalog. Product sites and documentation live at their own URLs.
+The studio website is a static Astro project. The home page pairs Skyline with curated in-use examples. The [directory](src/pages/products.astro) lists the full catalog. Product sites and documentation live at their own URLs.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ docs: https://example.com/docs/
 
 ## Change the home page
 
-Follow [Synapse](src/content/products/synapse.yaml) for the optional `showcase` block. The illustration has four districts from left to right. Each takes one example and district 2 appears by default. Keep the artwork and its assignments together when changing a district. Links such as `/#synapse` select an example directly.
+Follow [Synapse](src/content/products/synapse.yaml) for the optional `showcase` block. The district number orders the examples. Slot 2 is selected by default, falling back to the first example. Skyline is decorative and independent of the catalog. Links such as `/#synapse` select an example directly.
 
 The [schema](src/content.config.ts) validates entries at build time. The city, locker illustrations, symbols and theme colors come from the LRT design guide. Inter and Unbounded are served locally with their licenses in [public/fonts](public/fonts).
 
