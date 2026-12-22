@@ -57,3 +57,13 @@ test('the published stylesheet resolves local fonts under the site base', () => 
     assert.ok(existsSync(`dist${path}`));
   }
 });
+
+test('Skyline keeps product selection in the tabs and locker 300 in About', () => {
+  const home = pages.get('/');
+  assert.match(home, /class="horizon"/);
+  assert.match(home, /class="initial"/);
+  assert.doesNotMatch(home, /city-(light|dark)\.png|0\d \/ 04/);
+  const catalog = pages.get('/products/');
+  assert.doesNotMatch(catalog, />Website |Locker 300/);
+  assert.match(pages.get('/about/'), /Locker 300/);
+});

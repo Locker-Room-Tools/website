@@ -6,31 +6,34 @@ import Arrow from '../components/Arrow.astro';
 import Links from '../components/Links.astro';
 
 const featured = (await getProducts()).flatMap(p => p.showcase ? [{ ...p, ...p.showcase }] : []);
-if (featured.length !== 4 || new Set(featured.map(p => p.district)).size !== 4) {
-  throw new Error('Assign one showcase to each city district (1–4).');
-}
-const stars = [[52,141,1],[142,65,2],[197,29,1],[170,121,1],[579,52,1],
-               [658,95,2],[742,149,1],[700,42,1],[78,88,1],[616,146,1]];
+if (!featured.length) throw new Error('Provide at least one showcase.');
+const initial = featured.find(p => p.district === 2) ?? featured[0];
 const base = import.meta.env.BASE_URL;
 ---
 <Site description="Software for everyday work from Locker Room Tools. Explore local code, share model preferences and build Docker Compose stacks.">
   <div class="hero">
-    <svg class="sparkles" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-      {stars.map(([x, y, s]) => (
-        <path fill="currentColor" opacity=".45" transform={`translate(${x} ${y}) scale(${s})`}
-          d="M-1 -4h2v3h3v2H1v3h-2V1h-3v-2h3z" />
-      ))}
-    </svg>
     <h1>Software for<br />everyday work.</h1>
     <a class="cta" href={`${base}products/`}>Explore products <Arrow /></a>
-  </div>
-  <div class="districts" aria-hidden="true">
-    {['light', 'dark'].map(theme => (
-      <img class:list={['panorama', theme]} src={`${base}art/city-${theme}.png`} alt="" width="2816" height="512" />
-    ))}
-    {featured.map(p => (
-      <a href={`#${p.id}`} style={p.accent} tabindex="-1" title={p.name}></a>
-    ))}
+    <svg class="horizon" viewBox="0 0 400 62" role="img" aria-label="LRT waterfront, radio tower, observatory and cargo port">
+      <path fill="var(--far)" d="M0 25h10v2h9v5h12v-3h10v7h12v-4h8v4h11v-4h6v-8h8v5h3v7h7v4h13v-3h16v3h12v3h28v-4h5v-6h5v6h6v4h17v-6h12v5h3v-6h8v4h20v-6h11v-3h4v11h10v-4h18v-3h9v-9h7v10h5v4h22v-4h4v-8h6v6h7v-4h12v3h16v-7h4v-5h7v7h4v7h7v-8h6v28H0z"/>
+      <path fill="var(--mid)" d="M0 38h9v-6h6v-2h6v13h14v-7h9v5h11v-3h11v5h25v-3h15v-5h6v7h10v3h31v-4h5v3h13v-2h15v4h35v-4h8v-3h7v4h6v-5h8v6h23v-5h6v3h21v-4h11v6h16v-6h15v-3h15v6h22v-5h10v-6h11v25H0z"/>
+      <path fill="var(--near)" d="M0 41h4v-6h7v8h10v-5h10v8h15v-4h9v4h5v-4h12v5h9v-9h5v9h6v-4h6v2h9v3h13v-2h16v1h12v-4h7v5h21v-2h22v3h11v-4h7v4h22v-2h18v-3h17v3h4v-2h17v-4h10v5h7v-3h11v4h13v-6h7v4h19v-7h4v4h10v-5h8v4h7v-6h10v19H0z"/>
+      <g fill="var(--front)">
+        <path d="M34 46h3l8-21h2l8 21h3v3h-7l-6-18-5 18h-6zM40 31h12v2H40zm-2 7h15v2H38zm4-17h8v5h-8zm3-14h2v15h-2z"/>
+        <path d="M111 51v-7h4v-7h2v-3h3v-2h3v-1h8v1h3v2h3v3h2v7h5v7zm18-19 10-10 4 4-9 10zM139 21l2-2 5 5-2 2z"/>
+        <path d="M285 51v-9h5V28h1v14h2V28h1v14h5v8zM274 26h46v2h-46zM290 17h3v9h-3zM275 28h8v4h-8zM312 28h1v9h-1zm-4 9h9v5h-9zM301 46h15v5h-15zM320 45h11v6h-11zM345 43h10v8h-10zm-4-2h9v2h-9z"/>
+        <path d="M0 46h17v-3h5v4h11v2h20v-2h14v2h6v-3h2v3h5v-2h12v3h7v-2h8v3h60v-2h6v2h56v-2h4v2h42v-2h10v2h58v-2h15v-3h8v3h18v-4h16v9H0z"/>
+      </g>
+      <path fill="none" stroke="var(--front)" d="M277 26l14-8 26 8M127 32l-4 3-2 8M190 51v-9h2v9m-19 0 18-9 20 9"/>
+      <path fill="var(--glint)" d="M13 44h2v1h-2zm28-13h9v1h-9zm32 16h2v1h-2zm46-2h2v2h-2zm4 0h2v2h-2zm5 0h2v2h-2zm45 5h1v1h-1zm37 0h1v1h-1zm82-24h5v1h-5zm17 12h2v2h-2zm40 6h2v2h-2zm25 0h3v2h-3z"/>
+      <path fill="var(--lrt-synod)" d="M45 6h2v2h-2z"/>
+      <path fill="var(--lrt-synapse)" d="M145 20h2v2h-2z"/>
+      <path fill="var(--lrt-rdt)" d="M291 16h2v2h-2z"/>
+      <path fill="var(--mid)" d="M0 54h400v8H0z"/>
+      <path fill="var(--near)" d="M0 54h400v1H0zm20 2h34v1H20zm78 2h25v1H98zm20-2h17v1h-17zm70 0h6v1h-6zm90 0h42v1h-42zm26 2h22v1h-22zm41-1h23v1h-23z"/>
+      <path fill="var(--far)" d="M0 57h18v1H0zm41 2h40v1H41zm89-2h25v1h-25zm24 3h47v1h-47zm63-3h38v1h-38zm45 2h23v1h-23zm62-3h13v1h-13zm41 4h35v1h-35z"/>
+      <path fill="var(--near)" d="M79 15h2v1h2v-1h2v1h-2v1h-2v-1h-2zm8-4h2v1h2v-1h2v1h-2v1h-2v-1h-2zm166 14h2v1h2v-1h2v1h-2v1h-2v-1h-2z"/>
+    </svg>
   </div>
   <section class="examples" aria-label="Products in use">
     <nav class="tabs" aria-label="Featured products">
@@ -41,7 +44,7 @@ const base = import.meta.env.BASE_URL;
       ))}
     </nav>
     {featured.map((p, index) => (
-      <article id={p.id} style={p.accent} class:list={{ initial: p.district === 2 }} tabindex="-1">
+      <article id={p.id} style={p.accent} class:list={{ initial: p === initial }} tabindex="-1">
         <div class="spotlight">
           <div class="blurb">
             <div class="cap">{p.category} {p.experimental && <span class="flag">Experimental</span>}</div>
@@ -62,11 +65,10 @@ const base = import.meta.env.BASE_URL;
         </div>
         <div class="pager">
           <a href={`${base}products/`}>All products <Arrow /></a>
-          <div class="move">
-            <span class="cap">0{p.district} / 04</span>
+          {featured.length > 1 && <div class="move">
             <a href={`#${featured.at(index - 1)!.id}`} aria-label="Previous product"><Arrow direction="prev" /></a>
             <a href={`#${featured[(index + 1) % featured.length].id}`} aria-label="Next product"><Arrow /></a>
-          </div>
+          </div>}
         </div>
       </article>
     ))}
