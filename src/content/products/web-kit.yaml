@@ -1,0 +1,5 @@
+name: Web Kit
+category: Library
+description: Build product pages, installation guides and changelogs with Astro and Starlight.
+docs: https://kit.lockertools.org/
+github: https://github.com/Locker-Room-Tools/web-kit
